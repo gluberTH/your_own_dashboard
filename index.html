@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Indie OS &mdash; Earnings & Metrics Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-vibecoding">
+
+  <div class="dashboard-container">
+    
+    <!-- --- HEADER --- -->
+    <header class="dashboard-header">
+      <div class="brand-section">
+        <div class="brand-logo-glow"></div>
+        <h1 class="brand-title" id="display-dashboard-title">IndieSuite OS</h1>
+        <div class="status-badge">
+          <span class="status-dot"></span>
+          <span id="display-status-text">Live Payouts</span>
+        </div>
+      </div>
+      
+      <div class="header-controls">
+        <div class="theme-selector-container">
+          <span class="theme-label">Theme:</span>
+          <select id="theme-select" class="theme-select">
+            <option value="vibecoding">Vibecoding Classic</option>
+            <option value="hacker">Hacker Terminal</option>
+            <option value="crimson">Crimson Heat</option>
+            <option value="calm">Calm Productivity</option>
+            <option value="facebook">Facebook Ads</option>
+            <option value="light-premium">Light Premium</option>
+          </select>
+        </div>
+        
+        <button id="settings-trigger" class="settings-btn">
+          <svg class="settings-icon" viewBox="0 0 24 24">
+            <path d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"/>
+          </svg>
+          Configure
+        </button>
+      </div>
+    </header>
+
+    <!-- --- STATS CARDS GRID --- -->
+    <section class="stats-grid">
+      
+      <!-- Card 1: Today's Revenue -->
+      <div class="stat-card">
+        <div class="stat-label-row">
+          <span class="stat-label">Daily Income</span>
+          <div class="stat-icon-wrapper">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="1" x2="12" y2="23"></line>
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </svg>
+          </div>
+        </div>
+        <div class="stat-value" id="display-stat-daily">$0</div>
+        <div class="stat-footer">
+          <span class="stat-badge-trend trend-up" id="display-daily-trend">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="18 15 12 9 6 15"></polyline>
+            </svg>
+            <span id="display-daily-pct">+12.4%</span>
+          </span>
+          <span class="stat-subtext" id="display-daily-subtext">vs. yesterday</span>
+        </div>
+      </div>
+
+      <!-- Card 2: This Week -->
+      <div class="stat-card">
+        <div class="stat-label-row">
+          <span class="stat-label">Weekly Payout</span>
+          <div class="stat-icon-wrapper">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+          </div>
+        </div>
+        <div class="stat-value" id="display-stat-weekly">$0</div>
+        <div class="stat-footer">
+          <span class="stat-badge-trend trend-up" id="display-weekly-trend">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="18 15 12 9 6 15"></polyline>
+            </svg>
+            <span id="display-weekly-pct">+18.7%</span>
+          </span>
+          <span class="stat-subtext" id="display-weekly-subtext">vs. last week</span>
+        </div>
+      </div>
+
+      <!-- Card 3: This Month -->
+      <div class="stat-card">
+        <div class="stat-label-row">
+          <span class="stat-label">Monthly Gross (MRR)</span>
+          <div class="stat-icon-wrapper">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path>
+              <path d="M22 12A10 10 0 0 0 12 2v10z"></path>
+            </svg>
+          </div>
+        </div>
+        <div class="stat-value" id="display-stat-monthly">$0</div>
+        <div class="stat-footer">
+          <span class="stat-badge-trend trend-up" id="display-monthly-trend">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="18 15 12 9 6 15"></polyline>
+            </svg>
+            <span id="display-monthly-pct">+24.1%</span>
+          </span>
+          <span class="stat-subtext" id="display-monthly-subtext">vs. last month</span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- --- MAIN GRID --- -->
+    <main class="main-grid">
+      
+      <!-- Left Column: Growth Chart & Products Table -->
+      <div class="main-column-left">
+        
+        <!-- Interactive Bar Chart -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <h2 class="chart-title">Revenue Dynamics (Last 7 Days)</h2>
+            <div class="chart-legend">
+              <div class="legend-item">
+                <span class="legend-color color-accent"></span>
+                <span>Gross Income</span>
+              </div>
+            </div>
+          </div>
+          <div class="bar-chart-container" id="bar-chart-container">
+            <div class="chart-grid-lines">
+              <div class="grid-line"></div>
+              <div class="grid-line"></div>
+              <div class="grid-line"></div>
+              <div class="grid-line"></div>
+            </div>
+            <!-- Dynamic Chart Columns will be rendered here by JS -->
+          </div>
+        </div>
+
+        <!-- Products Table -->
+        <div class="chart-card table-card">
+          <div class="chart-header">
+            <h2 class="chart-title">Product Portfolio & Metrics</h2>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Status</th>
+                  <th>Conversion</th>
+                  <th>Sales (7d)</th>
+                  <th>Gross Revenue</th>
+                </tr>
+              </thead>
+              <tbody id="product-table-body">
+                <!-- Dynamic Rows will be rendered here by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Column: Audience Breakdowns & Shares -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <h2 class="chart-title">User Distribution</h2>
+        </div>
+        <div class="donut-chart-wrapper">
+          <div class="donut-svg-container">
+            <svg class="donut-svg" viewBox="0 0 42 42">
+              <circle class="donut-circle-bg" cx="21" cy="21" r="15.915"></circle>
+              <circle class="donut-slice slice-1" id="donut-seg-1" cx="21" cy="21" r="15.915" stroke-dasharray="60 40" stroke-dashoffset="0"></circle>
+              <circle class="donut-slice slice-2" id="donut-seg-2" cx="21" cy="21" r="15.915" stroke-dasharray="25 75" stroke-dashoffset="-60"></circle>
+              <circle class="donut-slice slice-3" id="donut-seg-3" cx="21" cy="21" r="15.915" stroke-dasharray="15 85" stroke-dashoffset="-85"></circle>
+            </svg>
+            <div class="donut-center-text">
+              <div class="donut-center-num" id="donut-total-users">100%</div>
+              <div class="donut-center-lbl">Share</div>
+            </div>
+          </div>
+          
+          <div class="donut-legend-list">
+            
+            <div class="donut-legend-row">
+              <div class="donut-legend-label">
+                <span class="donut-legend-bullet" style="background: var(--accent-gradient-1);"></span>
+                <span id="donut-lbl-1">Segment A</span>
+              </div>
+              <div class="donut-legend-val" id="donut-val-1">60%</div>
+            </div>
+
+            <div class="donut-legend-row">
+              <div class="donut-legend-label">
+                <span class="donut-legend-bullet" style="background: var(--accent-gradient-2);"></span>
+                <span id="donut-lbl-2">Segment B</span>
+              </div>
+              <div class="donut-legend-val" id="donut-val-2">25%</div>
+            </div>
+
+            <div class="donut-legend-row">
+              <div class="donut-legend-label">
+                <span class="donut-legend-bullet" style="background: var(--text-secondary);"></span>
+                <span id="donut-lbl-3">Segment C</span>
+              </div>
+              <div class="donut-legend-val" id="donut-val-3">15%</div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- --- CONFIGURATOR MODAL --- -->
+  <div class="modal-overlay" id="settings-modal">
+    <div class="modal-box">
+      
+      <div class="modal-header">
+        <h3 class="modal-title">Brag Engine Customizer</h3>
+        <button class="modal-close-btn" id="modal-close-x">&times;</button>
+      </div>
+      
+      <div class="modal-body">
+        
+        <!-- SECTION 1: Brand & Layout -->
+        <h4 class="modal-section-title">General Brand Details</h4>
+        <div class="input-row">
+          <div class="input-group">
+            <label for="input-dashboard-title">Dashboard Title</label>
+            <input type="text" id="input-dashboard-title" value="IndieSuite OS">
+          </div>
+          <div class="input-group">
+            <label for="input-currency">Currency Symbol</label>
+            <select id="input-currency">
+              <option value="$">USD ($)</option>
+              <option value="€">EUR (€)</option>
+              <option value="£">GBP (£)</option>
+              <option value="¥">JPY (¥)</option>
+              <option value="₽">RUB (₽)</option>
+              <option value="₣">CHF (₣)</option>
+            </select>
+          </div>
+        </div>
+        <div class="input-row">
+          <div class="input-group">
+            <label for="input-status-text">Live Status Label</label>
+            <input type="text" id="input-status-text" value="Live Payouts">
+          </div>
+          <div class="input-group">
+            <label for="input-status-dot">Pulse Color</label>
+            <select id="input-status-dot">
+              <option value="success">Active Green</option>
+              <option value="accent">Theme Glowing</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- SECTION 2: Top Cards -->
+        <h4 class="modal-section-title">Revenue Stats</h4>
+        <div class="input-row">
+          <div class="input-group">
+            <label for="input-daily-val">Daily Value</label>
+            <input type="number" id="input-daily-val" value="1240">
+          </div>
+          <div class="input-group">
+            <label for="input-daily-pct">Daily Trend %</label>
+            <input type="text" id="input-daily-pct" value="+12.4%">
+          </div>
+        </div>
+        
+        <div class="input-row">
+          <div class="input-group">
+            <label for="input-weekly-val">Weekly Value</label>
+            <input type="number" id="input-weekly-val" value="8450">
+          </div>
+          <div class="input-group">
+            <label for="input-weekly-pct">Weekly Trend %</label>
+            <input type="text" id="input-weekly-pct" value="+18.7%">
+          </div>
+        </div>
+
+        <div class="input-row">
+          <div class="input-group">
+            <label for="input-monthly-val">Monthly Value</label>
+            <input type="number" id="input-monthly-val" value="32800">
+          </div>
+          <div class="input-group">
+            <label for="input-monthly-pct">Monthly Trend %</label>
+            <input type="text" id="input-monthly-pct" value="+24.1%">
+          </div>
+        </div>
+
+        <!-- SECTION 3: 7-day bar chart values -->
+        <h4 class="modal-section-title">7-Day Bar Chart Values</h4>
+        <div class="input-row" style="grid-template-columns: repeat(7, 1fr); gap: 6px;">
+          <div class="input-group">
+            <label>Mon</label>
+            <input type="number" id="bar-v-0" style="padding: 6px;" value="120">
+          </div>
+          <div class="input-group">
+            <label>Tue</label>
+            <input type="number" id="bar-v-1" style="padding: 6px;" value="240">
+          </div>
+          <div class="input-group">
+            <label>Wed</label>
+            <input type="number" id="bar-v-2" style="padding: 6px;" value="180">
+          </div>
+          <div class="input-group">
+            <label>Thu</label>
+            <input type="number" id="bar-v-3" style="padding: 6px;" value="420">
+          </div>
+          <div class="input-group">
+            <label>Fri</label>
+            <input type="number" id="bar-v-4" style="padding: 6px;" value="310">
+          </div>
+          <div class="input-group">
+            <label>Sat</label>
+            <input type="number" id="bar-v-5" style="padding: 6px;" value="590">
+          </div>
+          <div class="input-group">
+            <label>Sun</label>
+            <input type="number" id="bar-v-6" style="padding: 6px;" value="450">
+          </div>
+        </div>
+
+        <!-- SECTION 4: Donut Segment distribution -->
+        <h4 class="modal-section-title">Audience Breakdowns (Donut)</h4>
+        <div class="input-row" style="grid-template-columns: 2fr 1fr; gap: 8px;">
+          <div class="input-group">
+            <label>Segment A Name</label>
+            <input type="text" id="donut-name-1" value="United States">
+          </div>
+          <div class="input-group">
+            <label>Share (%)</label>
+            <input type="number" id="donut-share-1" value="60">
+          </div>
+        </div>
+        <div class="input-row" style="grid-template-columns: 2fr 1fr; gap: 8px;">
+          <div class="input-group">
+            <label>Segment B Name</label>
+            <input type="text" id="donut-name-2" value="Europe (EU)">
+          </div>
+          <div class="input-group">
+            <label>Share (%)</label>
+            <input type="number" id="donut-share-2" value="25">
+          </div>
+        </div>
+        <div class="input-row" style="grid-template-columns: 2fr 1fr; gap: 8px;">
+          <div class="input-group">
+            <label>Segment C Name</label>
+            <input type="text" id="donut-name-3" value="Asia Pacific">
+          </div>
+          <div class="input-group">
+            <label>Share (%)</label>
+            <input type="number" id="donut-share-3" value="15">
+          </div>
+        </div>
+
+        <!-- SECTION 5: Active Products Table -->
+        <h4 class="modal-section-title">Product Portfolio Data</h4>
+        
+        <!-- Product 1 -->
+        <div class="input-row" style="grid-template-columns: 2fr 1fr 1.2fr 1.2fr; gap: 6px;">
+          <div class="input-group">
+            <label>P1 Name</label>
+            <input type="text" id="p1-name" value="VibeDeck Pro">
+          </div>
+          <div class="input-group">
+            <label>Conv %</label>
+            <input type="text" id="p1-conv" value="4.8%">
+          </div>
+          <div class="input-group">
+            <label>Sales</label>
+            <input type="number" id="p1-sales" value="342">
+          </div>
+          <div class="input-group">
+            <label>Rev</label>
+            <input type="number" id="p1-rev" value="18400">
+          </div>
+        </div>
+        
+        <!-- Product 2 -->
+        <div class="input-row" style="grid-template-columns: 2fr 1fr 1.2fr 1.2fr; gap: 6px;">
+          <div class="input-group">
+            <label>P2 Name</label>
+            <input type="text" id="p2-name" value="ShipFast Template">
+          </div>
+          <div class="input-group">
+            <label>Conv %</label>
+            <input type="text" id="p2-conv" value="3.1%">
+          </div>
+          <div class="input-group">
+            <label>Sales</label>
+            <input type="number" id="p2-sales" value="210">
+          </div>
+          <div class="input-group">
+            <label>Rev</label>
+            <input type="number" id="p2-rev" value="9600">
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="input-row" style="grid-template-columns: 2fr 1fr 1.2fr 1.2fr; gap: 6px;">
+          <div class="input-group">
+            <label>P3 Name</label>
+            <input type="text" id="p3-name" value="SaaSBoiler.js">
+          </div>
+          <div class="input-group">
+            <label>Conv %</label>
+            <input type="text" id="p3-conv" value="2.5%">
+          </div>
+          <div class="input-group">
+            <label>Sales</label>
+            <input type="number" id="p3-sales" value="84">
+          </div>
+          <div class="input-group">
+            <label>Rev</label>
+            <input type="number" id="p3-rev" value="4800">
+          </div>
+        </div>
+
+      </div>
+      
+      <div class="modal-footer">
+        <button class="modal-btn btn-flex-preset" id="modal-preset-flex">
+          ⚡ FLEX Presets
+        </button>
+        <div style="display: flex; gap: 8px;">
+          <button class="modal-btn btn-cancel" id="modal-close-cancel">Cancel</button>
+          <button class="modal-btn btn-save" id="modal-save">Apply Settings</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
