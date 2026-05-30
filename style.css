@@ -1206,24 +1206,182 @@ body.theme-facebook .modal-tabs {
   display: flex;
 }
 
+/* --- GRID LAYOUT CLASSES FOR MODAL INPUTS --- */
+.bar-inputs-row {
+  grid-template-columns: repeat(7, 1fr) !important;
+  gap: 6px !important;
+}
+
+.donut-inputs-row {
+  grid-template-columns: 2.2fr 1fr !important;
+  gap: 8px !important;
+}
+
+.product-inputs-row {
+  grid-template-columns: 2fr 1fr 1fr 1.2fr !important;
+  gap: 6px !important;
+}
+
 /* --- RESPONSIVE ADJUSTMENTS --- */
+
+/* Tablet & Widescreen Responsive */
 @media (max-width: 900px) {
-  body {
+  html, body {
     overflow-y: auto;
+    height: auto;
+    min-height: 100%;
   }
+
   .dashboard-container {
+    width: 95vw;
     height: auto;
     max-height: none;
     padding: 16px 0;
-    overflow-y: auto;
+    gap: 16px;
   }
+
   .stats-grid {
     grid-template-columns: 1fr;
+    gap: 12px;
   }
+
+  .stat-card {
+    height: 110px;
+  }
+
   .main-grid {
     grid-template-columns: 1fr;
+    gap: 16px;
   }
+
   .main-column-left {
     grid-template-rows: auto auto;
+    gap: 16px;
+  }
+
+  .table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    min-width: 500px; /* Force table horizontal scrolling instead of clipping */
   }
 }
+
+/* Mobile Screens (Phones) */
+@media (max-width: 600px) {
+  .dashboard-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .header-controls {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .theme-selector-container {
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .settings-btn {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .brand-title {
+    font-size: 17px;
+  }
+
+  .stat-value {
+    font-size: 26px;
+  }
+
+  .stat-card {
+    height: 105px;
+    padding: 12px 16px;
+  }
+
+  .bar-chart-container {
+    gap: 8px;
+    padding: 12px 4px 4px 4px;
+  }
+
+  .bar-wrapper {
+    width: 80%;
+  }
+
+  .bar-label {
+    font-size: 10px;
+  }
+
+  .donut-svg-container {
+    width: 120px;
+    height: 120px;
+  }
+
+  .modal-box {
+    width: 95vw;
+    max-height: 90vh;
+  }
+
+  .modal-tab-btn {
+    font-size: 9.5px;
+    padding: 10px 4px;
+    letter-spacing: 0px;
+  }
+
+  .modal-body {
+    padding: 16px;
+  }
+
+  .modal-footer {
+    padding: 12px 16px;
+    flex-direction: column-reverse;
+    gap: 8px;
+  }
+
+  .modal-footer div {
+    display: flex;
+    width: 100%;
+    gap: 8px;
+  }
+
+  .modal-footer button {
+    flex: 1;
+    text-align: center;
+    justify-content: center;
+  }
+}
+
+/* Extremely Small Phones / Form Stacking */
+@media (max-width: 480px) {
+  .input-row {
+    grid-template-columns: 1fr !important;
+    gap: 10px;
+  }
+
+  /* Keep 7-day inputs responsive but split into 2 compact rows */
+  .bar-inputs-row {
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 6px !important;
+  }
+
+  /* Donut share fields stack nicely */
+  .donut-inputs-row {
+    grid-template-columns: 1fr !important;
+    gap: 6px;
+  }
+
+  /* Product details format in a 2x2 grid */
+  .product-inputs-row {
+    grid-template-columns: 1.5fr 1fr !important;
+    gap: 8px !important;
+  }
+}
+
