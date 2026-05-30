@@ -340,48 +340,74 @@ function renderProductTable() {
 
 // --- CONFIG MODAL & INPUT POPULATING ---
 
+// Tab Switching Controller Definition
+const tabButtons = document.querySelectorAll('.modal-tab-btn');
+const tabContents = document.querySelectorAll('.tab-content');
+
+tabButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    tabButtons.forEach(b => b.classList.remove('active'));
+    tabContents.forEach(c => c.classList.remove('active'));
+    
+    btn.classList.add('active');
+    const tabId = btn.getAttribute('data-tab');
+    const content = document.getElementById(tabId);
+    if (content) content.classList.add('active');
+  });
+});
+
 function openSettingsModal() {
-  // Populate form with current state
-  elements.inputTitle.value = state.title;
-  elements.inputCurrency.value = state.currency;
-  elements.inputStatusText.value = state.statusText;
-  elements.inputStatusDot.value = state.statusDot;
+  // Reset tabs to show the first tab by default
+  tabButtons.forEach(b => b.classList.remove('active'));
+  tabContents.forEach(c => c.classList.remove('active'));
+  if (tabButtons[0]) tabButtons[0].classList.add('active');
+  if (tabContents[0]) tabContents[0].classList.add('active');
+
+  // Populate form inputs on-demand
+  const setVal = (id, val) => {
+    const el = document.getElementById(id);
+    if (el) el.value = val;
+  };
+
+  setVal('input-dashboard-title', state.title);
+  setVal('input-currency', state.currency);
+  setVal('input-status-text', state.statusText);
+  setVal('input-status-dot', state.statusDot);
   
-  elements.inputDailyVal.value = state.dailyVal;
-  elements.inputDailyPct.value = state.dailyPct;
+  setVal('input-daily-val', state.dailyVal);
+  setVal('input-daily-pct', state.dailyPct);
   
-  elements.inputWeeklyVal.value = state.weeklyVal;
-  elements.inputWeeklyPct.value = state.weeklyPct;
+  setVal('input-weekly-val', state.weeklyVal);
+  setVal('input-weekly-pct', state.weeklyPct);
   
-  elements.inputMonthlyVal.value = state.monthlyVal;
-  elements.inputMonthlyPct.value = state.monthlyPct;
+  setVal('input-monthly-val', state.monthlyVal);
+  setVal('input-monthly-pct', state.monthlyPct);
   
   for (let i = 0; i < 7; i++) {
-    const input = document.getElementById(`bar-v-${i}`);
-    if (input) input.value = state.barValues[i] || 0;
+    setVal(`bar-v-${i}`, state.barValues[i] || 0);
   }
   
-  elements.donutName1.value = state.donutName1;
-  elements.donutShare1.value = state.donutShare1;
-  elements.donutName2.value = state.donutName2;
-  elements.donutShare2.value = state.donutShare2;
-  elements.donutName3.value = state.donutName3;
-  elements.donutShare3.value = state.donutShare3;
+  setVal('donut-name-1', state.donutName1);
+  setVal('donut-share-1', state.donutShare1);
+  setVal('donut-name-2', state.donutName2);
+  setVal('donut-share-2', state.donutShare2);
+  setVal('donut-name-3', state.donutName3);
+  setVal('donut-share-3', state.donutShare3);
   
-  elements.p1Name.value = state.p1Name;
-  elements.p1Conv.value = state.p1Conv;
-  elements.p1Sales.value = state.p1Sales;
-  elements.p1Rev.value = state.p1Rev;
+  setVal('p1-name', state.p1Name);
+  setVal('p1-conv', state.p1Conv);
+  setVal('p1-sales', state.p1Sales);
+  setVal('p1-rev', state.p1Rev);
   
-  elements.p2Name.value = state.p2Name;
-  elements.p2Conv.value = state.p2Conv;
-  elements.p2Sales.value = state.p2Sales;
-  elements.p2Rev.value = state.p2Rev;
+  setVal('p2-name', state.p2Name);
+  setVal('p2-conv', state.p2Conv);
+  setVal('p2-sales', state.p2Sales);
+  setVal('p2-rev', state.p2Rev);
   
-  elements.p3Name.value = state.p3Name;
-  elements.p3Conv.value = state.p3Conv;
-  elements.p3Sales.value = state.p3Sales;
-  elements.p3Rev.value = state.p3Rev;
+  setVal('p3-name', state.p3Name);
+  setVal('p3-conv', state.p3Conv);
+  setVal('p3-sales', state.p3Sales);
+  setVal('p3-rev', state.p3Rev);
   
   elements.settingsModal.classList.add('active');
 }
@@ -391,50 +417,66 @@ function closeSettingsModal() {
 }
 
 function saveSettingsFromForm() {
-  state.title = elements.inputTitle.value;
-  state.currency = elements.inputCurrency.value;
-  state.statusText = elements.inputStatusText.value;
-  state.statusDot = elements.inputStatusDot.value;
-  
-  state.dailyVal = parseFloat(elements.inputDailyVal.value) || 0;
-  state.dailyPct = elements.inputDailyPct.value;
-  
-  state.weeklyVal = parseFloat(elements.inputWeeklyVal.value) || 0;
-  state.weeklyPct = elements.inputWeeklyPct.value;
-  
-  state.monthlyVal = parseFloat(elements.inputMonthlyVal.value) || 0;
-  state.monthlyPct = elements.inputMonthlyPct.value;
-  
-  for (let i = 0; i < 7; i++) {
-    const input = document.getElementById(`bar-v-${i}`);
-    if (input) state.barValues[i] = parseFloat(input.value) || 0;
+  try {
+    const getVal = (id) => {
+      const el = document.getElementById(id);
+      return el ? el.value : '';
+    };
+    const getFloat = (id) => {
+      const el = document.getElementById(id);
+      return el ? (parseFloat(el.value) || 0) : 0;
+    };
+    const getInt = (id) => {
+      const el = document.getElementById(id);
+      return el ? (parseInt(el.value) || 0) : 0;
+    };
+
+    state.title = getVal('input-dashboard-title');
+    state.currency = getVal('input-currency');
+    state.statusText = getVal('input-status-text');
+    state.statusDot = getVal('input-status-dot');
+    
+    state.dailyVal = getFloat('input-daily-val');
+    state.dailyPct = getVal('input-daily-pct');
+    
+    state.weeklyVal = getFloat('input-weekly-val');
+    state.weeklyPct = getVal('input-weekly-pct');
+    
+    state.monthlyVal = getFloat('input-monthly-val');
+    state.monthlyPct = getVal('input-monthly-pct');
+    
+    for (let i = 0; i < 7; i++) {
+      state.barValues[i] = getFloat(`bar-v-${i}`);
+    }
+    
+    state.donutName1 = getVal('donut-name-1');
+    state.donutShare1 = getFloat('donut-share-1');
+    state.donutName2 = getVal('donut-name-2');
+    state.donutShare2 = getFloat('donut-share-2');
+    state.donutName3 = getVal('donut-name-3');
+    state.donutShare3 = getFloat('donut-share-3');
+    
+    state.p1Name = getVal('p1-name');
+    state.p1Conv = getVal('p1-conv');
+    state.p1Sales = getInt('p1-sales');
+    state.p1Rev = getFloat('p1-rev');
+    
+    state.p2Name = getVal('p2-name');
+    state.p2Conv = getVal('p2-conv');
+    state.p2Sales = getInt('p2-sales');
+    state.p2Rev = getFloat('p2-rev');
+    
+    state.p3Name = getVal('p3-name');
+    state.p3Conv = getVal('p3-conv');
+    state.p3Sales = getInt('p3-sales');
+    state.p3Rev = getFloat('p3-rev');
+    
+    saveState();
+    renderUI();
+    closeSettingsModal();
+  } catch (err) {
+    console.error("Critical error in saveSettingsFromForm:", err);
   }
-  
-  state.donutName1 = elements.donutName1.value;
-  state.donutShare1 = parseFloat(elements.donutShare1.value) || 0;
-  state.donutName2 = elements.donutName2.value;
-  state.donutShare2 = parseFloat(elements.donutShare2.value) || 0;
-  state.donutName3 = elements.donutName3.value;
-  state.donutShare3 = parseFloat(elements.donutShare3.value) || 0;
-  
-  state.p1Name = elements.p1Name.value;
-  state.p1Conv = elements.p1Conv.value;
-  state.p1Sales = parseInt(elements.p1Sales.value) || 0;
-  state.p1Rev = parseFloat(elements.p1Rev.value) || 0;
-  
-  state.p2Name = elements.p2Name.value;
-  state.p2Conv = elements.p2Conv.value;
-  state.p2Sales = parseInt(elements.p2Sales.value) || 0;
-  state.p2Rev = parseFloat(elements.p2Rev.value) || 0;
-  
-  state.p3Name = elements.p3Name.value;
-  state.p3Conv = elements.p3Conv.value;
-  state.p3Sales = parseInt(elements.p3Sales.value) || 0;
-  state.p3Rev = parseFloat(elements.p3Rev.value) || 0;
-  
-  saveState();
-  renderUI();
-  closeSettingsModal();
 }
 
 // --- ⚡ THE FLEX BRAG GENERATOR ⚡ ---

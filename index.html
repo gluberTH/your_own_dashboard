@@ -233,203 +233,211 @@
         <h3 class="modal-title">Brag Engine Customizer</h3>
         <button class="modal-close-btn" id="modal-close-x">&times;</button>
       </div>
+
+      <!-- Tab Navigation -->
+      <div class="modal-tabs">
+        <button class="modal-tab-btn active" data-tab="tab-general">General & Stats</button>
+        <button class="modal-tab-btn" data-tab="tab-charts">Charts & Share</button>
+        <button class="modal-tab-btn" data-tab="tab-products">Products</button>
+      </div>
       
       <div class="modal-body">
         
-        <!-- SECTION 1: Brand & Layout -->
-        <h4 class="modal-section-title">General Brand Details</h4>
-        <div class="input-row">
-          <div class="input-group">
-            <label for="input-dashboard-title">Dashboard Title</label>
-            <input type="text" id="input-dashboard-title" value="IndieSuite OS">
+        <!-- TAB 1: General Brand & Revenue Cards -->
+        <div class="tab-content active" id="tab-general">
+          <h4 class="modal-section-title">General Brand Details</h4>
+          <div class="input-row">
+            <div class="input-group">
+              <label for="input-dashboard-title">Dashboard Title</label>
+              <input type="text" id="input-dashboard-title" value="IndieSuite OS">
+            </div>
+            <div class="input-group">
+              <label for="input-currency">Currency Symbol</label>
+              <select id="input-currency">
+                <option value="$">USD ($)</option>
+                <option value="€">EUR (€)</option>
+                <option value="£">GBP (£)</option>
+                <option value="¥">JPY (¥)</option>
+                <option value="₽">RUB (₽)</option>
+                <option value="₣">CHF (₣)</option>
+              </select>
+            </div>
           </div>
-          <div class="input-group">
-            <label for="input-currency">Currency Symbol</label>
-            <select id="input-currency">
-              <option value="$">USD ($)</option>
-              <option value="€">EUR (€)</option>
-              <option value="£">GBP (£)</option>
-              <option value="¥">JPY (¥)</option>
-              <option value="₽">RUB (₽)</option>
-              <option value="₣">CHF (₣)</option>
-            </select>
+          <div class="input-row">
+            <div class="input-group">
+              <label for="input-status-text">Live Status Label</label>
+              <input type="text" id="input-status-text" value="Live Payouts">
+            </div>
+            <div class="input-group">
+              <label for="input-status-dot">Pulse Color</label>
+              <select id="input-status-dot">
+                <option value="success">Active Green</option>
+                <option value="accent">Theme Glowing</option>
+              </select>
+            </div>
           </div>
-        </div>
-        <div class="input-row">
-          <div class="input-group">
-            <label for="input-status-text">Live Status Label</label>
-            <input type="text" id="input-status-text" value="Live Payouts">
+
+          <h4 class="modal-section-title">Primary Revenue Metrics</h4>
+          <div class="input-row">
+            <div class="input-group">
+              <label for="input-daily-val">Daily Income</label>
+              <input type="number" id="input-daily-val" value="1240">
+            </div>
+            <div class="input-group">
+              <label for="input-daily-pct">Daily Trend %</label>
+              <input type="text" id="input-daily-pct" value="+12.4%">
+            </div>
           </div>
-          <div class="input-group">
-            <label for="input-status-dot">Pulse Color</label>
-            <select id="input-status-dot">
-              <option value="success">Active Green</option>
-              <option value="accent">Theme Glowing</option>
-            </select>
+          
+          <div class="input-row">
+            <div class="input-group">
+              <label for="input-weekly-val">Weekly Payout</label>
+              <input type="number" id="input-weekly-val" value="8450">
+            </div>
+            <div class="input-group">
+              <label for="input-weekly-pct">Weekly Trend %</label>
+              <input type="text" id="input-weekly-pct" value="+18.7%">
+            </div>
+          </div>
+
+          <div class="input-row">
+            <div class="input-group">
+              <label for="input-monthly-val">Monthly Gross (MRR)</label>
+              <input type="number" id="input-monthly-val" value="32800">
+            </div>
+            <div class="input-group">
+              <label for="input-monthly-pct">Monthly Trend %</label>
+              <input type="text" id="input-monthly-pct" value="+24.1%">
+            </div>
           </div>
         </div>
 
-        <!-- SECTION 2: Top Cards -->
-        <h4 class="modal-section-title">Revenue Stats</h4>
-        <div class="input-row">
-          <div class="input-group">
-            <label for="input-daily-val">Daily Value</label>
-            <input type="number" id="input-daily-val" value="1240">
+        <!-- TAB 2: Dynamic Vector Charts -->
+        <div class="tab-content" id="tab-charts">
+          <h4 class="modal-section-title">7-Day Bar Chart Values</h4>
+          <div class="input-row" style="grid-template-columns: repeat(7, 1fr); gap: 6px;">
+            <div class="input-group">
+              <label>Mon</label>
+              <input type="number" id="bar-v-0" style="padding: 6px; text-align: center;" value="120">
+            </div>
+            <div class="input-group">
+              <label>Tue</label>
+              <input type="number" id="bar-v-1" style="padding: 6px; text-align: center;" value="240">
+            </div>
+            <div class="input-group">
+              <label>Wed</label>
+              <input type="number" id="bar-v-2" style="padding: 6px; text-align: center;" value="180">
+            </div>
+            <div class="input-group">
+              <label>Thu</label>
+              <input type="number" id="bar-v-3" style="padding: 6px; text-align: center;" value="420">
+            </div>
+            <div class="input-group">
+              <label>Fri</label>
+              <input type="number" id="bar-v-4" style="padding: 6px; text-align: center;" value="310">
+            </div>
+            <div class="input-group">
+              <label>Sat</label>
+              <input type="number" id="bar-v-5" style="padding: 6px; text-align: center;" value="590">
+            </div>
+            <div class="input-group">
+              <label>Sun</label>
+              <input type="number" id="bar-v-6" style="padding: 6px; text-align: center;" value="450">
+            </div>
           </div>
-          <div class="input-group">
-            <label for="input-daily-pct">Daily Trend %</label>
-            <input type="text" id="input-daily-pct" value="+12.4%">
+
+          <h4 class="modal-section-title">Audience Breakdowns (Donut Share)</h4>
+          <div class="input-row" style="grid-template-columns: 2.2fr 1fr; gap: 8px;">
+            <div class="input-group">
+              <label>Segment A Name</label>
+              <input type="text" id="donut-name-1" value="United States">
+            </div>
+            <div class="input-group">
+              <label>Share (%)</label>
+              <input type="number" id="donut-share-1" value="60">
+            </div>
           </div>
-        </div>
-        
-        <div class="input-row">
-          <div class="input-group">
-            <label for="input-weekly-val">Weekly Value</label>
-            <input type="number" id="input-weekly-val" value="8450">
+          <div class="input-row" style="grid-template-columns: 2.2fr 1fr; gap: 8px;">
+            <div class="input-group">
+              <label>Segment B Name</label>
+              <input type="text" id="donut-name-2" value="Europe (EU)">
+            </div>
+            <div class="input-group">
+              <label>Share (%)</label>
+              <input type="number" id="donut-share-2" value="25">
+            </div>
           </div>
-          <div class="input-group">
-            <label for="input-weekly-pct">Weekly Trend %</label>
-            <input type="text" id="input-weekly-pct" value="+18.7%">
+          <div class="input-row" style="grid-template-columns: 2.2fr 1fr; gap: 8px;">
+            <div class="input-group">
+              <label>Segment C Name</label>
+              <input type="text" id="donut-name-3" value="Asia Pacific">
+            </div>
+            <div class="input-group">
+              <label>Share (%)</label>
+              <input type="number" id="donut-share-3" value="15">
+            </div>
           </div>
         </div>
 
-        <div class="input-row">
-          <div class="input-group">
-            <label for="input-monthly-val">Monthly Value</label>
-            <input type="number" id="input-monthly-val" value="32800">
+        <!-- TAB 3: Product Portfolio -->
+        <div class="tab-content" id="tab-products">
+          <h4 class="modal-section-title">Product Portfolio Data</h4>
+          
+          <!-- Product 1 -->
+          <div style="margin-bottom: 6px;">
+            <div style="font-size: 11px; font-weight: 700; color: var(--text-secondary); margin-bottom: 4px;">Product 1</div>
+            <div class="input-row" style="grid-template-columns: 2fr 1fr 1fr 1.2fr; gap: 6px;">
+              <div class="input-group">
+                <input type="text" id="p1-name" value="VibeDeck Pro" placeholder="Name">
+              </div>
+              <div class="input-group">
+                <input type="text" id="p1-conv" value="4.8%" placeholder="Conv %">
+              </div>
+              <div class="input-group">
+                <input type="number" id="p1-sales" value="342" placeholder="Sales">
+              </div>
+              <div class="input-group">
+                <input type="number" id="p1-rev" value="18400" placeholder="Revenue">
+              </div>
+            </div>
           </div>
-          <div class="input-group">
-            <label for="input-monthly-pct">Monthly Trend %</label>
-            <input type="text" id="input-monthly-pct" value="+24.1%">
+          
+          <!-- Product 2 -->
+          <div style="margin-bottom: 6px;">
+            <div style="font-size: 11px; font-weight: 700; color: var(--text-secondary); margin-bottom: 4px;">Product 2</div>
+            <div class="input-row" style="grid-template-columns: 2fr 1fr 1fr 1.2fr; gap: 6px;">
+              <div class="input-group">
+                <input type="text" id="p2-name" value="ShipFast Template" placeholder="Name">
+              </div>
+              <div class="input-group">
+                <input type="text" id="p2-conv" value="3.1%" placeholder="Conv %">
+              </div>
+              <div class="input-group">
+                <input type="number" id="p2-sales" value="210" placeholder="Sales">
+              </div>
+              <div class="input-group">
+                <input type="number" id="p2-rev" value="9600" placeholder="Revenue">
+              </div>
+            </div>
           </div>
-        </div>
 
-        <!-- SECTION 3: 7-day bar chart values -->
-        <h4 class="modal-section-title">7-Day Bar Chart Values</h4>
-        <div class="input-row" style="grid-template-columns: repeat(7, 1fr); gap: 6px;">
-          <div class="input-group">
-            <label>Mon</label>
-            <input type="number" id="bar-v-0" style="padding: 6px;" value="120">
-          </div>
-          <div class="input-group">
-            <label>Tue</label>
-            <input type="number" id="bar-v-1" style="padding: 6px;" value="240">
-          </div>
-          <div class="input-group">
-            <label>Wed</label>
-            <input type="number" id="bar-v-2" style="padding: 6px;" value="180">
-          </div>
-          <div class="input-group">
-            <label>Thu</label>
-            <input type="number" id="bar-v-3" style="padding: 6px;" value="420">
-          </div>
-          <div class="input-group">
-            <label>Fri</label>
-            <input type="number" id="bar-v-4" style="padding: 6px;" value="310">
-          </div>
-          <div class="input-group">
-            <label>Sat</label>
-            <input type="number" id="bar-v-5" style="padding: 6px;" value="590">
-          </div>
-          <div class="input-group">
-            <label>Sun</label>
-            <input type="number" id="bar-v-6" style="padding: 6px;" value="450">
-          </div>
-        </div>
-
-        <!-- SECTION 4: Donut Segment distribution -->
-        <h4 class="modal-section-title">Audience Breakdowns (Donut)</h4>
-        <div class="input-row" style="grid-template-columns: 2fr 1fr; gap: 8px;">
-          <div class="input-group">
-            <label>Segment A Name</label>
-            <input type="text" id="donut-name-1" value="United States">
-          </div>
-          <div class="input-group">
-            <label>Share (%)</label>
-            <input type="number" id="donut-share-1" value="60">
-          </div>
-        </div>
-        <div class="input-row" style="grid-template-columns: 2fr 1fr; gap: 8px;">
-          <div class="input-group">
-            <label>Segment B Name</label>
-            <input type="text" id="donut-name-2" value="Europe (EU)">
-          </div>
-          <div class="input-group">
-            <label>Share (%)</label>
-            <input type="number" id="donut-share-2" value="25">
-          </div>
-        </div>
-        <div class="input-row" style="grid-template-columns: 2fr 1fr; gap: 8px;">
-          <div class="input-group">
-            <label>Segment C Name</label>
-            <input type="text" id="donut-name-3" value="Asia Pacific">
-          </div>
-          <div class="input-group">
-            <label>Share (%)</label>
-            <input type="number" id="donut-share-3" value="15">
-          </div>
-        </div>
-
-        <!-- SECTION 5: Active Products Table -->
-        <h4 class="modal-section-title">Product Portfolio Data</h4>
-        
-        <!-- Product 1 -->
-        <div class="input-row" style="grid-template-columns: 2fr 1fr 1.2fr 1.2fr; gap: 6px;">
-          <div class="input-group">
-            <label>P1 Name</label>
-            <input type="text" id="p1-name" value="VibeDeck Pro">
-          </div>
-          <div class="input-group">
-            <label>Conv %</label>
-            <input type="text" id="p1-conv" value="4.8%">
-          </div>
-          <div class="input-group">
-            <label>Sales</label>
-            <input type="number" id="p1-sales" value="342">
-          </div>
-          <div class="input-group">
-            <label>Rev</label>
-            <input type="number" id="p1-rev" value="18400">
-          </div>
-        </div>
-        
-        <!-- Product 2 -->
-        <div class="input-row" style="grid-template-columns: 2fr 1fr 1.2fr 1.2fr; gap: 6px;">
-          <div class="input-group">
-            <label>P2 Name</label>
-            <input type="text" id="p2-name" value="ShipFast Template">
-          </div>
-          <div class="input-group">
-            <label>Conv %</label>
-            <input type="text" id="p2-conv" value="3.1%">
-          </div>
-          <div class="input-group">
-            <label>Sales</label>
-            <input type="number" id="p2-sales" value="210">
-          </div>
-          <div class="input-group">
-            <label>Rev</label>
-            <input type="number" id="p2-rev" value="9600">
-          </div>
-        </div>
-
-        <!-- Product 3 -->
-        <div class="input-row" style="grid-template-columns: 2fr 1fr 1.2fr 1.2fr; gap: 6px;">
-          <div class="input-group">
-            <label>P3 Name</label>
-            <input type="text" id="p3-name" value="SaaSBoiler.js">
-          </div>
-          <div class="input-group">
-            <label>Conv %</label>
-            <input type="text" id="p3-conv" value="2.5%">
-          </div>
-          <div class="input-group">
-            <label>Sales</label>
-            <input type="number" id="p3-sales" value="84">
-          </div>
-          <div class="input-group">
-            <label>Rev</label>
-            <input type="number" id="p3-rev" value="4800">
+          <!-- Product 3 -->
+          <div>
+            <div style="font-size: 11px; font-weight: 700; color: var(--text-secondary); margin-bottom: 4px;">Product 3</div>
+            <div class="input-row" style="grid-template-columns: 2fr 1fr 1fr 1.2fr; gap: 6px;">
+              <div class="input-group">
+                <input type="text" id="p3-name" value="SaaSBoiler.js" placeholder="Name">
+              </div>
+              <div class="input-group">
+                <input type="text" id="p3-conv" value="2.5%" placeholder="Conv %">
+              </div>
+              <div class="input-group">
+                <input type="number" id="p3-sales" value="84" placeholder="Sales">
+              </div>
+              <div class="input-group">
+                <input type="number" id="p3-rev" value="4800" placeholder="Revenue">
+              </div>
+            </div>
           </div>
         </div>
 
